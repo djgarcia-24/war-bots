@@ -5,7 +5,8 @@ FROM node:26
 WORKDIR /app
 COPY . .
 
-# 
+# instala las dependencias listadas en package json
 RUN npm install
+# 
 RUN npm run build
 CMD ["npm", "start"]
