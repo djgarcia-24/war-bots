@@ -1,11 +1,27 @@
+#primer archivo que lee docker donde se declara
+
+#los servicios (contenedores) a levantar 
 services:
+
+  #nombre del servicio
   api:
+    # " . " le indica a docker que debe buscar dentro de la carpeta donde esta un archivo 
+    #"Dockerfile" que infica los detalles de la construccion del contenedor 
     build: .
+    
+    #reserva los puertos de la computadora para el contenedor 
     ports: ["3005:3005"]
+    # variables que van a ser cargadas dentro del contenedor
     env_file: .env
+    #indica que primero debe arrancar contenedor mongo
     depends_on: [mongo]
+
+
   mongo:
+    #imagen por defecto de mongo
     image: mongo:8
+    # inicia las variables necesarias
     environment:
+    #env ya fue leido y se cargan los mismos valores (contrasena y usuario) dentro del contenedor mongo
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
